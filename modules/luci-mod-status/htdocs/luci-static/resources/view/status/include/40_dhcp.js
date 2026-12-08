@@ -68,7 +68,7 @@ return baseclass.extend({
 		const leases4 = leaseinfo.dhcp_leases4;
 		const leases6 = leaseinfo.dhcp_leases6;
 		if (leases4.length == 0 && leases6.length == 0)
-			return E('em', _('No active leases found'));
+			return null;
 		const isReadonlyView = !L.hasViewPermission();
 
 		const actions = () => isReadonlyView ? [] : [ E('th', { 'class': 'th cbi-section-actions' }, _('Static Lease')) ];
